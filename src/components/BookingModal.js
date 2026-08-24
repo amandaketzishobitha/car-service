@@ -173,6 +173,7 @@ function BookingModal({
               >
                 <div className="payment-selection-dialog">
                   <h3>Choose Payment Method</h3>
+                  {error && <p role="alert" style={{ color: "#b00020" }}>{error}</p>}
                   <div className="payment-options">
                     <label className="payment-option">
                       <input
@@ -235,7 +236,9 @@ function BookingModal({
               Thank you, {formData.name}. We will contact you shortly.
             </p>
             <p style={{ fontWeight: "bold" }}>
-              Advance Paid: ₹{formData.advance} via {paymentMethod}
+              {paymentMethod === "Cash"
+                ? "Cash payment is pending admin confirmation."
+                : `Advance Paid: ₹${formData.advance} via ${paymentMethod}`}
             </p>
             <button
               onClick={() => {

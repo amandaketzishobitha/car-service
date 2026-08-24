@@ -27,6 +27,12 @@ async function createReview(req, res, next) {
       return res.status(403).json({ message: "Complete a booking before submitting a review" });
     }
 
+    if (await Booking.hasPendingCashPayment(req.user.id)) {
+      return res.status(403).json({
+        message: "Your previous cash payment is still pending. Please complete the outstanding payment before submitting a review.",
+      });
+    }
+
     const user = await User.findById(req.user.id);
     if (!user) {
       return res.status(401).json({ message: "User no longer exists" });

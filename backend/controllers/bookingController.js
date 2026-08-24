@@ -18,11 +18,19 @@ async function createBooking(req, res, next) {
       return res.status(400).json({ message: "All booking fields are required" });
     }
 
+    if (await Booking.hasPendingCashPayment(req.user.id)) {
+      return res.status(403).json({
+        message: "Your previous cash payment is still pending. Please complete the outstanding payment before making a new booking.",
+      });
+    }
+
     const sameDayCount = await Booking.countDocuments({ deliveryDate });
     if (sameDayCount >= 10) {
       return res.status(409).json({ message: "Booking for this date is full. Please choose another date." });
     }
 
+    const fullPayment = Number(advance) || 1000;
+    const isCashPayment = paymentMethod.trim().toLowerCase() === "cash";
     const booking = await Booking.create({
       userId: req.user.id,
       name: name.trim(),
@@ -32,8 +40,11 @@ async function createBooking(req, res, next) {
       serviceType: serviceType.trim(),
       otherService: otherService?.trim() || "",
       deliveryDate,
-      advance: Number(advance) || 1000,
+      advance: fullPayment,
       paymentMethod,
+      fullPayment,
+      amountPaid: isCashPayment ? 0 : fullPayment,
+      paymentStatus: isCashPayment ? "Pending" : "Paid",
     });
 
     return res.status(201).json({ booking });
@@ -45,7 +56,7 @@ async function createBooking(req, res, next) {
 async function getMyBookings(req, res, next) {
   try {
     const bookings = await Booking.find({ userId: req.user.id }).sort({ createdAt: -1 });
-    return res.json({ bookings });
+    return res.json({ bookings: bookings.map((booking) => Booking.withPaymentDefaults(booking)) });
   } catch (error) {
     return next(error);
   }

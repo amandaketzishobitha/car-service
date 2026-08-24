@@ -1,13 +1,87 @@
 // AdminPanel.js
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../index.css";
 import { authenticatedRequest } from "../context/AuthContext";
 
-function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onReviewDeleted }) {
+function bookingPaymentValues(booking) {
+  const isCash = booking.paymentMethod?.toLowerCase() === "cash";
+  const fullPayment = booking.fullPayment ?? booking.advance ?? 0;
+  return {
+    returnDate: booking.returnDate || "",
+    fullPayment,
+    amountPaid: booking.amountPaid ?? (isCash ? 0 : fullPayment),
+  };
+}
+
+function BookingRow({ booking, onBookingUpdated }) {
+  const [values, setValues] = useState(() => bookingPaymentValues(booking));
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => setValues(bookingPaymentValues(booking)), [booking]);
+  const paymentStatus = Number(values.amountPaid) === Number(values.fullPayment) ? "Paid" : "Pending";
+
+  const save = async () => {
+    setSaving(true);
+    setError("");
+    try {
+      const { booking: updatedBooking } = await authenticatedRequest(`/admin/bookings/${booking._id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          returnDate: values.returnDate,
+          fullPayment: Number(values.fullPayment),
+          amountPaid: Number(values.amountPaid),
+        }),
+      });
+      onBookingUpdated(updatedBooking);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <tr>
+      <td>{booking.name}</td>
+      <td>{booking.mobile}</td>
+      <td>{booking.carBrand}</td>
+      <td>{booking.carModel}</td>
+      <td>{booking.serviceType === "Other" ? booking.otherService : booking.serviceType}</td>
+      <td>{booking.deliveryDate}</td>
+      <td><input aria-label={`Return date for ${booking.name}`} type="date" value={values.returnDate} onChange={(event) => setValues({ ...values, returnDate: event.target.value })} /></td>
+      <td>{booking.paymentMethod || "-"}</td>
+      <td>₹{values.fullPayment} <input aria-label={`Full payment for ${booking.name}`} type="number" min="0" step="0.01" value={values.fullPayment} onChange={(event) => setValues({ ...values, fullPayment: event.target.value })} /></td>
+      <td><input aria-label={`Amount paid for ${booking.name}`} type="number" min="0" step="0.01" value={values.amountPaid} onChange={(event) => setValues({ ...values, amountPaid: event.target.value })} /></td>
+      <td>{paymentStatus.toUpperCase()}</td>
+      <td>
+        <button type="button" className="btn-outline" onClick={save} disabled={saving || !booking._id}>
+          {saving ? "Saving..." : "Save"}
+        </button>
+        {error && <small role="alert">{error}</small>}
+      </td>
+    </tr>
+  );
+}
+
+function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onReviewDeleted, onBookingUpdated = () => {}, onContactMessageDeleted = () => {} }) {
+  const [contactDeleteError, setContactDeleteError] = useState("");
   const deleteReview = async (reviewId) => {
     if (!window.confirm("Delete this review?")) return;
     await authenticatedRequest(`/admin/reviews/${reviewId}`, { method: "DELETE" });
     onReviewDeleted(reviewId);
+  };
+
+  const deleteContactMessage = async (messageId) => {
+    if (!window.confirm("Are you sure you want to delete this message?")) return;
+
+    setContactDeleteError("");
+    try {
+      await authenticatedRequest(`/admin/contact-messages/${messageId}`, { method: "DELETE" });
+      onContactMessageDeleted(messageId);
+    } catch (requestError) {
+      setContactDeleteError(requestError.message);
+    }
   };
 
   return (
@@ -33,26 +107,17 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                     "Booking Date",
                     "Return Date",
                     "Payment Method",
-                    "Advance Paid",
+                    "Full Payment",
+                    "Amount Paid",
+                    "Payment Status",
+                    "Update",
                   ].map((head, idx) => (
                     <th key={idx}>{head}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {bookings.map((b, idx) => (
-                  <tr key={idx}>
-                    <td>{b.name}</td>
-                    <td>{b.mobile}</td>
-                    <td>{b.carBrand}</td>
-                    <td>{b.carModel}</td>
-                    <td>{b.serviceType === "Other" ? b.otherService : b.serviceType}</td>
-                    <td>{b.deliveryDate}</td>
-                    <td>{b.returnDate || "-"}</td>
-                    <td>{b.paymentMethod || "-"}</td>
-                    <td>{b.advance ? `₹${b.advance}` : "-"}</td>
-                  </tr>
-                ))}
+                {bookings.map((booking, index) => <BookingRow key={booking._id || index} booking={booking} onBookingUpdated={onBookingUpdated} />)}
               </tbody>
             </table>
           </div>
@@ -73,6 +138,7 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                   <th>Message</th>
                   <th>Date</th>
                   <th>User ID</th>
+                  <th>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -83,10 +149,12 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                     <td>{contactMessage.message}</td>
                     <td>{new Date(contactMessage.createdAt).toLocaleString()}</td>
                     <td>{contactMessage.userId || "Public"}</td>
+                    <td><button type="button" className="btn-outline" onClick={() => deleteContactMessage(contactMessage._id)}>Delete</button></td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            {contactDeleteError && <p role="alert">{contactDeleteError}</p>}
           </div>
         )}
       </section>
