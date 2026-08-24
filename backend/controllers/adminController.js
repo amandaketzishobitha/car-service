@@ -1,6 +1,8 @@
 const Booking = require("../models/Booking");
 const ContactMessage = require("../models/ContactMessage");
 
+const BOOKING_STATUSES = ["Pending", "Confirmed", "Vehicle Received", "Service in Progress", "Ready for Pickup", "Completed", "Cancelled"];
+
 async function getAllBookings(req, res, next) {
   try {
     const bookings = await Booking.find({}).sort({ createdAt: -1 });
@@ -12,7 +14,7 @@ async function getAllBookings(req, res, next) {
 
 async function updateBookingPayment(req, res, next) {
   try {
-    const { returnDate, fullPayment, amountPaid } = req.body;
+    const { returnDate, fullPayment, amountPaid, bookingStatus } = req.body;
     const updates = {};
 
     const booking = await Booking.findById(req.params.id);
@@ -37,21 +39,30 @@ async function updateBookingPayment(req, res, next) {
       }
     }
 
+    if (bookingStatus !== undefined) {
+      if (!BOOKING_STATUSES.includes(bookingStatus)) {
+        return res.status(400).json({ message: "Invalid booking status" });
+      }
+      updates.bookingStatus = bookingStatus;
+    }
+
     if (Object.keys(updates).length === 0) {
       return res.status(400).json({ message: "Provide a return date or payment field to update" });
     }
 
-    const currentValues = Booking.withPaymentDefaults(booking);
-    const finalFullPayment = updates.fullPayment ?? currentValues.fullPayment;
-    const finalAmountPaid = updates.amountPaid ?? currentValues.amountPaid;
+    if (fullPayment !== undefined || amountPaid !== undefined) {
+      const currentValues = Booking.withPaymentDefaults(booking);
+      const finalFullPayment = updates.fullPayment ?? currentValues.fullPayment;
+      const finalAmountPaid = updates.amountPaid ?? currentValues.amountPaid;
 
-    if (finalAmountPaid > finalFullPayment) {
-      return res.status(400).json({ message: "Amount paid cannot be greater than full payment" });
+      if (finalAmountPaid > finalFullPayment) {
+        return res.status(400).json({ message: "Amount paid cannot be greater than full payment" });
+      }
+
+      updates.fullPayment = finalFullPayment;
+      updates.amountPaid = finalAmountPaid;
+      updates.paymentStatus = finalAmountPaid === finalFullPayment ? "Paid" : "Pending";
     }
-
-    updates.fullPayment = finalFullPayment;
-    updates.amountPaid = finalAmountPaid;
-    updates.paymentStatus = finalAmountPaid === finalFullPayment ? "Paid" : "Pending";
 
     Object.assign(booking, updates);
     await booking.save();

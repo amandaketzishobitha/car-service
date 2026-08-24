@@ -1,5 +1,15 @@
 const mongoose = require("mongoose");
 
+const BOOKING_STATUSES = [
+  "Pending",
+  "Confirmed",
+  "Vehicle Received",
+  "Service in Progress",
+  "Ready for Pickup",
+  "Completed",
+  "Cancelled",
+];
+
 const bookingSchema = new mongoose.Schema(
   {
     userId: {
@@ -24,6 +34,7 @@ const bookingSchema = new mongoose.Schema(
     fullPayment: { type: Number, min: 0 },
     amountPaid: { type: Number, min: 0 },
     paymentStatus: { type: String, enum: ["Paid", "Pending"] },
+    bookingStatus: { type: String, enum: BOOKING_STATUSES, default: "Pending" },
   },
   { timestamps: true }
 );
@@ -52,6 +63,7 @@ bookingSchema.statics.withPaymentDefaults = function withPaymentDefaults(booking
     fullPayment,
     amountPaid: record.amountPaid ?? (isCashPayment ? 0 : fullPayment),
     paymentStatus: record.paymentStatus || (isCashPayment ? "Pending" : "Paid"),
+    bookingStatus: record.bookingStatus || "Pending",
   };
 };
 

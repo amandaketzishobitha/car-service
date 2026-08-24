@@ -844,6 +844,20 @@ html, body {
   background: rgba(139,0,0,0.3);
 }
 
+.booking-status {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.booking-status-pending { color: #d3d3d3; }
+.booking-status-confirmed, .booking-status-completed { color: #5ee075; }
+.booking-status-vehicle-received { color: #75c8ff; }
+.booking-status-service-in-progress { color: #ffd166; }
+.booking-status-ready-for-pickup { color: #ff9f43; }
+.booking-status-cancelled { color: #ff6b6b; }
+
 .admin-panel * {
   user-select: text;
 }

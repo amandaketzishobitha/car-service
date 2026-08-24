@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import "../index.css";
 import { authenticatedRequest } from "../context/AuthContext";
 
+const BOOKING_STATUSES = ["Pending", "Confirmed", "Vehicle Received", "Service in Progress", "Ready for Pickup", "Completed", "Cancelled"];
+
 function bookingPaymentValues(booking) {
   const isCash = booking.paymentMethod?.toLowerCase() === "cash";
   const fullPayment = booking.fullPayment ?? booking.advance ?? 0;
@@ -10,6 +12,7 @@ function bookingPaymentValues(booking) {
     returnDate: booking.returnDate || "",
     fullPayment,
     amountPaid: booking.amountPaid ?? (isCash ? 0 : fullPayment),
+    bookingStatus: booking.bookingStatus || "Pending",
   };
 }
 
@@ -31,6 +34,7 @@ function BookingRow({ booking, onBookingUpdated }) {
           returnDate: values.returnDate,
           fullPayment: Number(values.fullPayment),
           amountPaid: Number(values.amountPaid),
+          bookingStatus: values.bookingStatus,
         }),
       });
       onBookingUpdated(updatedBooking);
@@ -48,6 +52,11 @@ function BookingRow({ booking, onBookingUpdated }) {
       <td>{booking.carBrand}</td>
       <td>{booking.carModel}</td>
       <td>{booking.serviceType === "Other" ? booking.otherService : booking.serviceType}</td>
+      <td>
+        <select aria-label={`Booking status for ${booking.name}`} value={values.bookingStatus} onChange={(event) => setValues({ ...values, bookingStatus: event.target.value })}>
+          {BOOKING_STATUSES.map((status) => <option key={status} value={status}>{status}</option>)}
+        </select>
+      </td>
       <td>{booking.deliveryDate}</td>
       <td><input aria-label={`Return date for ${booking.name}`} type="date" value={values.returnDate} onChange={(event) => setValues({ ...values, returnDate: event.target.value })} /></td>
       <td>{booking.paymentMethod || "-"}</td>
@@ -104,6 +113,7 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                     "Car Brand",
                     "Car Model",
                     "Service Type",
+                    "Booking Status",
                     "Booking Date",
                     "Return Date",
                     "Payment Method",

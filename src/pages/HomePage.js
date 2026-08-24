@@ -105,8 +105,7 @@ function HomePage() {
           <ul>
             {bookings.map((booking) => (
               <li key={booking._id} style={{ marginBottom: "10px" }}>
-                {booking.name} – {booking.carBrand} {booking.carModel} – {booking.deliveryDate} – Paid ₹
-                {booking.advance}
+                {booking.name} – {booking.carBrand} {booking.carModel} – Booking Date: {booking.deliveryDate} – Return Date: {booking.returnDate || "-"} – Payment Method: {booking.paymentMethod} – Full Payment: ₹{booking.fullPayment ?? booking.advance} – Amount Paid: ₹{booking.amountPaid ?? booking.advance} – Payment Status: {booking.paymentStatus || "Paid"} – Booking Status: <span className={`booking-status booking-status-${(booking.bookingStatus || "Pending").toLowerCase().replaceAll(" ", "-")}`}>{booking.bookingStatus || "Pending"}</span>
               </li>
             ))}
           </ul>

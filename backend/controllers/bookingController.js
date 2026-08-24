@@ -45,6 +45,7 @@ async function createBooking(req, res, next) {
       fullPayment,
       amountPaid: isCashPayment ? 0 : fullPayment,
       paymentStatus: isCashPayment ? "Pending" : "Paid",
+      bookingStatus: "Pending",
     });
 
     return res.status(201).json({ booking });
