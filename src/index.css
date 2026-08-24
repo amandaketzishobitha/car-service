@@ -1,0 +1,1259 @@
+/* Global Reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: "Arial", sans-serif;
+  background-color: black;
+  color: white;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 82px;
+}
+
+.review-hero-image {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: black;
+  border-bottom: 1px solid #444;
+  width: 100%;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 50px;
+  width: auto;
+}
+
+.logo-text {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+}
+
+/* Nav links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #8B0000;
+}
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  background: url("https://c4.wallpaperflare.com/wallpaper/633/736/896/ferrari-car-dark-red-cars-wallpaper-preview.jpg") center/cover no-repeat;
+  width: 100%;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.16);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content h1 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #d3d3d3;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* Glowing luxury button */
+.hero-content button {
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #8B0000;
+  border: 2px solid #8B0000;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 10px #8B0000, 0 0 20px #8B0000, 0 0 30px #8B0000;
+}
+
+.hero-content button:hover {
+  background-color: silver;
+  color: black;
+  box-shadow: 0 0 15px silver, 0 0 30px silver, 0 0 45px silver;
+}
+
+/* Booking Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  animation: fadeIn 0.4s forwards;
+}
+
+.modal {
+  background-color: #111;
+  padding: 30px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 25px #8B0000;
+  transform: translateY(50px);
+  opacity: 0;
+  animation: slideUp 0.5s forwards;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes slideUp { to { transform: translateY(0); opacity: 1; } }
+
+.modal h2 {
+  color: #8B0000;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #8B0000;
+  border-radius: 5px;
+  background-color: #111;
+  color: white;
+  font-size: 14px;
+}
+
+.modal select option {
+  background-color: #111; /* black dropdown background */
+  color: white;           /* white text */
+}
+
+.booking-date-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 1;
+  cursor: pointer;
+}
+
+.modal button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #8B0000;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px #8B0000, 0 0 20px #8B0000;
+  font-size: 15px;
+}
+
+.modal button[type="submit"]:hover {
+  background-color: silver;
+  color: black;
+  box-shadow: 0 0 15px silver, 0 0 30px silver;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Booking Success Message */
+.booking-success {
+  background-color: #006400;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 0 10px #006400, 0 0 20px #006400;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2100;
+  animation: fadeInOut 3s forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-20px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Placeholder Pages */
+.placeholder-page {
+  min-height: 100vh;
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 150px 20px;
+}
+
+.placeholder-page h2 {
+  color: #8B0000;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.placeholder-page p {
+  color: #d3d3d3;
+  font-size: 18px;
+}
+
+/* About Page */
+.about-page {
+  color: #f5f5f5;
+  opacity: 1;
+  filter: none;
+  position: relative;
+  z-index: 1;
+}
+
+.about-hero {
+  height: 50vh;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-image: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.26)), url("https://images.unsplash.com/photo-1657963094141-44aaa2de6791?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+.about-hero-content h1 {
+  font-size: 38px;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.about-hero-content .lead {
+  color: #d3d3d3 !important;
+  max-width: 800px;
+  margin: 8px auto 18px;
+  font-size: 16px;
+}
+
+/* Layout */
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .about-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left column */
+.about-left h2 { color: #c21818 !important; margin-bottom: 12px; }
+.about-left p { color: #fff !important; margin-bottom: 16px; line-height: 1.6; }
+.about-left h3 { margin-top: 18px; color: #fff !important; margin-bottom: 8px; }
+.about-values { list-style: none; padding-left: 0; color: #fff !important; }
+.about-values li { margin-bottom: 8px; }
+.about-values strong { color: #fff !important; }
+
+/* Right column / cards */
+.about-card {
+  background: rgba(20,20,20,0.9);
+  border: 1px solid #2a2a2a;
+  padding: 18px;
+  border-radius: 10px;
+  color: #fff !important;
+}
+
+.about-card h4 { color: #c21818 !important; margin-bottom: 10px; }
+.about-card p { color: #fff !important; }
+.quick-features { list-style: none; padding-left: 0; margin: 8px 0 14px; color: #fff !important; }
+.quick-features li { margin-bottom: 8px; }
+
+/* Team */
+.team-block { margin-top: 20px; color: #fff !important; }
+.team-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+@media (min-width: 420px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+.team-member { display:flex; gap:12px; align-items:center; background: rgba(255,255,255,0.02); padding:8px; border-radius:6px; }
+.team-member strong { color: #fff !important; }
+.team-member .small { color: #d3d3d3 !important; }
+.avatar { background: #8B0000; color: white; width:44px; height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:bold; }
+
+/* CTA */
+.about-cta { text-align:center; margin: 60px auto; padding: 30px 20px; color: #fff; }
+.about-cta h3 { margin-bottom: 18px; color: #fff; }
+
+/* Buttons: reuse your palette */
+.btn-primary, .btn-secondary, .btn-outline {
+  display:inline-block;
+  text-decoration:none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  margin: 6px;
+  font-weight: 600;
+}
+
+.btn-primary { background: #8B0000; color: white; border: 2px solid #8B0000; box-shadow: 0 0 10px rgba(139,0,0,0.18); }
+.btn-primary:hover { background: #b30000; color: #fff; }
+
+.btn-secondary { background: #2b2b2b; color: #ddd; border: 1px solid #555; }
+.btn-secondary:hover { background: #3a3a3a; }
+
+.btn-outline { background: transparent; color: white; border: 1px solid #666; }
+
+/* Services Page Hero */
+.services-hero {
+  height: 45vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: white;
+  text-align: center;
+}
+
+.services-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.services-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.services-content h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.services-content .lead {
+  color: #d3d3d3;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+/* Services Grid */
+.services-container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.services-container h2 {
+  color: #8B0000;
+  margin-bottom: 25px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: rgba(20,20,20,0.9);
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(139,0,0,0.4);
+}
+
+.service-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.service-card h3 {
+  margin: 10px 0;
+  color: #fff;
+}
+
+/* Offers Section */
+.offers-section {
+  background: rgba(0,0,0,0.6);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.offers-section h2 {
+  color: #8B0000;
+  margin-bottom: 20px;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.offer-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #333;
+  padding: 18px;
+  border-radius: 8px;
+  color: #e6e6e6;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.offer-card h4 {
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+/* CTA Section */
+.services-cta {
+  text-align: center;
+  margin: 50px auto;
+  padding: 30px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.services-cta h3 {
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+/* Full-page background for Services Page */
+.services-page {
+  background: url("https://4kwallpapers.com/images/walls/thumbs_2t/22867.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+  width: 100%;
+  color: white;
+  position: relative;
+}
+
+/* Optional overlay for readability */
+.services-page::before {
+  content: "";
+  position: absolute; /* change from fixed to absolute */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.28);
+  z-index: 1; /* behind content but above background */
+}
+
+/* Ensure sections are above overlay */
+.services-hero,
+.services-container,
+.offers-section,
+.services-cta {
+  position: relative;
+  z-index: 2; /* above overlay */
+}
+
+/* Contact Page Hero */
+.contact-hero {
+  height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  color: white;
+  background: url("https://images.unsplash.com/photo-1608889171092-9f7b0130c3e3?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat fixed;
+}
+
+.contact-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.contact-content h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.contact-content .lead {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Contact Info Cards */
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1000px;
+  margin: 50px auto 30px;
+  position: relative;
+  z-index: 2;
+}
+
+.info-card {
+  background: rgba(20,20,20,0.9);
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 250px;
+  text-align: center;
+  color: white;
+  border: 1px solid #333;
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  color: #8B0000;
+}
+
+/* Contact Form */
+.contact-form-section {
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-form-section h2 {
+  color: #8B0000;
+  margin-bottom: 25px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #8B0000;
+  background-color: black;
+  color: white;
+}
+
+.contact-form button {
+  padding: 12px 25px;
+  background-color: #8B0000;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Contact Map */
+.contact-map {
+  max-width: 1000px;
+  margin: 40px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+/* Full-page background for Contact Page */
+.contact-page {
+  background: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat fixed;
+  min-height: 100vh;
+  width: 100%;
+  color: white;
+  position: relative;
+}
+
+/* Optional overlay for readability */
+.contact-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 0;
+  pointer-events: none; /* allow clicks through overlay */
+}
+
+/* Ensure sections are above overlay */
+.contact-hero,
+.contact-info,
+.contact-map,
+.contact-form-section {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ensure navbar is above everything */
+.navbar {
+  position: relative; /* or fixed/sticky depending on your layout */
+  z-index: 10;
+}
+
+/* Reviews Page */
+.reviews-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: white;
+  background-image: url("https://wallpapercave.com/wp/wp15949737.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.reviews-page::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.42);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reviews-hero,
+.review-form-section,
+.reviews-list {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.reviews-hero h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.review-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.star-rating {
+  font-size: 30px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.star {
+  color: #444;
+  transition: color 0.2s;
+}
+
+.star.filled {
+  color: gold;
+}
+
+.review-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #8B0000;
+  margin-bottom: 15px;
+  background: #111;
+  color: white;
+}
+
+.review-form button {
+  padding: 12px 25px;
+  background-color: #8B0000;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+.reviews-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.review-card {
+  background: rgba(20,20,20,0.9);
+  border: 1px solid #333;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.review-stars {
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.admin-page {
+  min-height: 100vh;
+  width: 100%;
+  background: url("https://plus.unsplash.com/premium_photo-1737182592549-0c83f93e2903?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bHV4dXJ5JTIwdmVoaWNsZXxlbnwwfHwwfHx8MA%3D%3D")
+              center/cover no-repeat fixed;
+  position: relative;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.admin-page::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 0;
+}
+
+.admin-login,
+.admin-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.admin-panel {
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  width: 100%;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.admin-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.admin-panel th, .admin-panel td {
+  border: 1px solid #8B0000;
+  padding: 10px;
+  text-align: left;
+}
+
+.admin-panel tbody tr:hover {
+  background: rgba(139,0,0,0.3);
+}
+
+.admin-panel * {
+  user-select: text;
+}
+
+.admin-section {
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 50px;
+}
+
+.reviews-list {
+  list-style: none;
+  padding: 0;
+}
+
+.review-card {
+  background: rgba(20,20,20,0.9);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.review-stars {
+  color: gold;
+  margin-left: 10px;
+}
+
+
+
+
+
+/* Admin Page Background & Overlay */
+.admin-page {
+  min-height: 100vh;
+  width: 100%;
+  background: url("https://plus.unsplash.com/premium_photo-1737182592549-0c83f93e2903?fm=jpg&q=60&w=3000") center/cover no-repeat fixed;
+  position: relative;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.admin-page::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  z-index: 0;
+}
+
+/* AdminLogin & AdminPanel above overlay */
+.admin-login,
+.admin-panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Login Form Styling */
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.admin-login h2 {
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #8B0000;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(0,0,0,0.85);
+  padding: 40px 30px;
+  border-radius: 12px;
+  min-width: 320px;
+}
+
+.login-form input {
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #8B0000;
+  background-color: #111;
+  color: white;
+  font-size: 16px;
+}
+
+.login-form button {
+  padding: 12px;
+  border-radius: 5px;
+  border: none;
+  background-color: #8B0000;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.login-form button:hover {
+  background-color: #a00000;
+}
+
+/* Validation Error Messages */
+.error-message {
+  color: #ff4d4d;
+  font-size: 14px;
+  margin-top: -5px;
+  text-align: left;
+}
+
+/* Admin Panel Table Styling */
+.admin-panel {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  width: 100%;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.admin-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+.admin-panel th, .admin-panel td {
+  border: 1px solid #8B0000;
+  padding: 10px;
+  text-align: left;
+}
+
+.admin-panel tbody tr:hover {
+  background: rgba(139,0,0,0.3);
+}
+
+
+/* =====================
+   NAVBAR BASE STYLES
+   ===================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: black;
+  padding: 15px 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #f9f6f6;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #8B0000;
+}
+
+.nav-auth-button {
+  background: none;
+  border: 0;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  padding: 0;
+}
+
+.nav-auth-button:hover {
+  color: #8B0000;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: min(400px, calc(100vw - 40px));
+  margin: 100px auto;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 30px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+}
+
+.auth-page {
+  background: url("https://static.vecteezy.com/system/resources/thumbnails/072/117/074/small_2x/black-sports-car-with-red-stripes-in-dramatic-lighting-showcasing-power-and-elegance-photo.jpg") center/cover no-repeat fixed;
+}
+
+.auth-page::before {
+  background-color: rgba(0, 0, 0, 0.58);
+}
+
+.auth-form h2 {
+  color: #8B0000;
+  margin: 0 0 5px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #8B0000;
+  background: #111;
+  color: white;
+}
+
+.auth-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #8B0000;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.auth-form button[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.auth-error {
+  color: #ff4d4d;
+  margin: 0;
+}
+
+.auth-success {
+  color: #7ed957;
+  margin: 0;
+}
+
+.auth-switch {
+  margin: 5px 0 0;
+}
+
+.auth-switch a {
+  color: #fff;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.payment-selection-dialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 24px;
+  border: 1px solid #8B0000;
+  border-radius: 10px;
+  background-color: #151515;
+  color: white;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(139, 0, 0, 0.45);
+}
+
+.payment-selection-dialog h3 {
+  margin: 0;
+  color: #fff;
+}
+
+.payment-option {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #383838;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.payment-option input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+.payment-option span {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.payment-option:has(input:checked) {
+  background: rgba(139, 0, 0, 0.2);
+  border-color: #8B0000;
+}
+
+.payment-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.payment-actions button {
+  min-width: 118px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+.payment-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.payment-pay-button {
+  background-color: green;
+}
+
+.payment-cancel-button {
+  background-color: gray;
+}
+
+.review-customer-name {
+  display: block;
+  margin-bottom: 4px;
+  color: white;
+}
+
+.admin-status {
+  position: relative;
+  z-index: 1;
+  padding: 50px 20px;
+  color: #fff;
+  text-align: center;
+}
+
+/* =====================
+   HAMBURGER STYLES
+   ===================== */
+.menu-toggle {
+  display: none; /* hidden on desktop */
+  font-size: 2rem;
+  cursor: pointer;
+  color: white;
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media screen and (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* show hamburger */
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    flex-direction: column;
+    width: 220px;
+    padding: 20px;
+    border-radius: 5px;
+    display: none; /* hidden by default */
+  }
+
+  .nav-links.active {
+    display: flex; /* show when hamburger clicked */
+  }
+}
