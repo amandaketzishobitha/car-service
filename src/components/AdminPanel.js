@@ -4,6 +4,14 @@ import "../index.css";
 import { authenticatedRequest } from "../context/AuthContext";
 
 const BOOKING_STATUSES = ["Pending", "Confirmed", "Vehicle Received", "Service in Progress", "Ready for Pickup", "Completed", "Cancelled"];
+const BOOKING_STATUS_FILTERS = {
+  All: null,
+  Pending: "Pending",
+  Confirmed: "Confirmed",
+  "In Progress": "Service in Progress",
+  Completed: "Completed",
+  Cancelled: "Cancelled",
+};
 
 function bookingPaymentValues(booking) {
   const isCash = booking.paymentMethod?.toLowerCase() === "cash";
@@ -75,6 +83,33 @@ function BookingRow({ booking, onBookingUpdated }) {
 
 function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onReviewDeleted, onBookingUpdated = () => {}, onContactMessageDeleted = () => {} }) {
   const [contactDeleteError, setContactDeleteError] = useState("");
+  const [bookingSearch, setBookingSearch] = useState("");
+  const [bookingStatusFilter, setBookingStatusFilter] = useState("All");
+  const [paymentStatusFilter, setPaymentStatusFilter] = useState("All");
+
+  const filteredBookings = bookings.filter((booking) => {
+    const searchTerm = bookingSearch.trim().toLowerCase();
+    const vehicle = `${booking.carBrand || ""} ${booking.carModel || ""}`.toLowerCase();
+    const matchesSearch = !searchTerm || [
+      booking.name,
+      booking.userId?.email,
+      vehicle,
+      booking._id,
+    ].some((value) => String(value || "").toLowerCase().includes(searchTerm));
+    const matchesBookingStatus = !BOOKING_STATUS_FILTERS[bookingStatusFilter]
+      || (booking.bookingStatus || "Pending") === BOOKING_STATUS_FILTERS[bookingStatusFilter];
+    const matchesPaymentStatus = paymentStatusFilter === "All"
+      || booking.paymentStatus === paymentStatusFilter;
+
+    return matchesSearch && matchesBookingStatus && matchesPaymentStatus;
+  });
+
+  const statistics = {
+    totalBookings: bookings.length,
+    pendingPayments: bookings.filter((booking) => booking.paymentStatus === "Pending").length,
+    completedBookings: bookings.filter((booking) => booking.bookingStatus === "Completed").length,
+    contactMessages: contactMessages.length,
+  };
   const deleteReview = async (reviewId) => {
     if (!window.confirm("Delete this review?")) return;
     await authenticatedRequest(`/admin/reviews/${reviewId}`, { method: "DELETE" });
@@ -97,11 +132,39 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
     <div className="admin-panel">
       <h2>Admin Panel</h2>
 
+      <section className="admin-section admin-statistics">
+        <h3>Dashboard Statistics</h3>
+        <div className="admin-statistics-grid">
+          <p>Total Bookings: <strong>{statistics.totalBookings}</strong></p>
+          <p>Pending Payments: <strong>{statistics.pendingPayments}</strong></p>
+          <p>Completed Bookings: <strong>{statistics.completedBookings}</strong></p>
+          <p>Contact Messages: <strong>{statistics.contactMessages}</strong></p>
+        </div>
+      </section>
+
       {/* Customer Bookings */}
       <section className="admin-section">
         <h3>Customer Bookings</h3>
+        <div className="admin-booking-tools">
+          <input
+            type="search"
+            placeholder="Search bookings..."
+            value={bookingSearch}
+            onChange={(event) => setBookingSearch(event.target.value)}
+          />
+          <select aria-label="Filter by booking status" value={bookingStatusFilter} onChange={(event) => setBookingStatusFilter(event.target.value)}>
+            {Object.keys(BOOKING_STATUS_FILTERS).map((status) => <option key={status} value={status}>{status}</option>)}
+          </select>
+          <select aria-label="Filter by payment status" value={paymentStatusFilter} onChange={(event) => setPaymentStatusFilter(event.target.value)}>
+            <option value="All">All Payments</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
         {bookings.length === 0 ? (
           <p className="no-data">No bookings yet.</p>
+        ) : filteredBookings.length === 0 ? (
+          <p className="no-data">No bookings match the current filters.</p>
         ) : (
           <div className="table-container">
             <table>
@@ -127,7 +190,7 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                 </tr>
               </thead>
               <tbody>
-                {bookings.map((booking, index) => <BookingRow key={booking._id || index} booking={booking} onBookingUpdated={onBookingUpdated} />)}
+                {filteredBookings.map((booking, index) => <BookingRow key={booking._id || index} booking={booking} onBookingUpdated={onBookingUpdated} />)}
               </tbody>
             </table>
           </div>

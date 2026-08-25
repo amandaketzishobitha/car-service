@@ -5,7 +5,9 @@ const BOOKING_STATUSES = ["Pending", "Confirmed", "Vehicle Received", "Service i
 
 async function getAllBookings(req, res, next) {
   try {
-    const bookings = await Booking.find({}).sort({ createdAt: -1 });
+    const bookings = await Booking.find({})
+      .populate("userId", "email")
+      .sort({ createdAt: -1 });
     return res.json({ bookings: bookings.map((booking) => Booking.withPaymentDefaults(booking)) });
   } catch (error) {
     return next(error);
@@ -66,8 +68,9 @@ async function updateBookingPayment(req, res, next) {
 
     Object.assign(booking, updates);
     await booking.save();
+    await booking.populate("userId", "email");
 
-    return res.json({ booking });
+    return res.json({ booking: Booking.withPaymentDefaults(booking) });
   } catch (error) {
     return next(error);
   }

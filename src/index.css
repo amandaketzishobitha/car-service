@@ -868,6 +868,30 @@ html, body {
   margin-bottom: 50px;
 }
 
+.admin-booking-tools,
+.admin-statistics-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin-booking-tools input,
+.admin-booking-tools select {
+  padding: 8px;
+  border: 1px solid #8B0000;
+  border-radius: 4px;
+  background: #111;
+  color: white;
+}
+
+.admin-statistics-grid p {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #8B0000;
+  border-radius: 4px;
+}
+
 .reviews-list {
   list-style: none;
   padding: 0;
