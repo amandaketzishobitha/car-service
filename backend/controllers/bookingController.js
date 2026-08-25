@@ -24,7 +24,10 @@ async function createBooking(req, res, next) {
       });
     }
 
-    const sameDayCount = await Booking.countDocuments({ deliveryDate });
+    const sameDayCount = await Booking.countDocuments({
+      deliveryDate,
+      bookingStatus: { $ne: "Cancelled" },
+    });
     if (sameDayCount >= 10) {
       return res.status(409).json({ message: "Booking for this date is full. Please choose another date." });
     }
@@ -63,4 +66,28 @@ async function getMyBookings(req, res, next) {
   }
 }
 
-module.exports = { createBooking, getMyBookings };
+async function cancelBooking(req, res, next) {
+  try {
+    const booking = await Booking.findById(req.params.id);
+    if (!booking) {
+      return res.status(404).json({ message: "Booking not found" });
+    }
+
+    if (booking.userId.toString() !== req.user.id) {
+      return res.status(403).json({ message: "You can cancel only your own booking" });
+    }
+
+    const currentStatus = booking.bookingStatus || "Pending";
+    if (!["Pending", "Confirmed"].includes(currentStatus)) {
+      return res.status(409).json({ message: "This booking can no longer be cancelled" });
+    }
+
+    booking.bookingStatus = "Cancelled";
+    await booking.save();
+    return res.json({ booking: Booking.withPaymentDefaults(booking) });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+module.exports = { createBooking, getMyBookings, cancelBooking };

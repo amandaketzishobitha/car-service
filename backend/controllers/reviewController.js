@@ -22,7 +22,10 @@ async function createReview(req, res, next) {
       return res.status(400).json({ message: "A rating from 1 to 5 and review text are required" });
     }
 
-    const booking = await Booking.findOne({ userId: req.user.id }).sort({ createdAt: -1 });
+    const booking = await Booking.findOne({
+      userId: req.user.id,
+      bookingStatus: { $ne: "Cancelled" },
+    }).sort({ createdAt: -1 });
     if (!booking) {
       return res.status(403).json({ message: "Complete a booking before submitting a review" });
     }
