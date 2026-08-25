@@ -52,11 +52,36 @@ function ReviewsPage() {
     setComment(review.text);
   };
 
+  const reviewCount = reviews.length;
+  const averageRating = reviewCount
+    ? reviews.reduce((total, review) => total + Number(review.rating), 0) / reviewCount
+    : 0;
+  const ratingBreakdown = [5, 4, 3, 2, 1].map((stars) => {
+    const count = reviews.filter((review) => Number(review.rating) === stars).length;
+    return {
+      stars,
+      percentage: reviewCount ? Math.round((count / reviewCount) * 100) : 0,
+    };
+  });
+
   return (
     <main className="reviews-page">
       <section className="reviews-hero">
         <h1>Customer Reviews</h1>
         <p>Share your experience with PitStopX and read what others say.</p>
+        {loading ? null : reviewCount === 0 ? (
+          <p className="review-summary-empty">No reviews yet.</p>
+        ) : (
+          <div className="review-summary">
+            <strong>★ {averageRating.toFixed(1)} / 5</strong>
+            <span>Based on {reviewCount} {reviewCount === 1 ? "review" : "reviews"}</span>
+            <div className="rating-breakdown">
+              {ratingBreakdown.map(({ stars, percentage }) => (
+                <div key={stars}><span>{"★".repeat(stars)}{"☆".repeat(5 - stars)}</span><span>{percentage}%</span></div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Review Form */}

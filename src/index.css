@@ -729,6 +729,28 @@ html, body {
   margin-bottom: 10px;
 }
 
+.review-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  color: #d3d3d3;
+}
+
+.review-summary strong,
+.rating-breakdown span:first-child {
+  color: gold;
+}
+
+.rating-breakdown {
+  width: min(300px, 100%);
+}
+
+.rating-breakdown div {
+  display: flex;
+  justify-content: space-between;
+}
+
 .review-form {
   max-width: 600px;
   margin: 0 auto;

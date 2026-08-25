@@ -17,6 +17,7 @@ const reviewSchema = new mongoose.Schema(
     customerEmail: { type: String, required: true, trim: true, lowercase: true },
     rating: { type: Number, required: true, min: 1, max: 5 },
     text: { type: String, required: true, trim: true },
+    isVisible: { type: Boolean, default: true },
   },
   { timestamps: true }
 );

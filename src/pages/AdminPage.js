@@ -48,6 +48,9 @@ function AdminPage() {
             booking._id === updatedBooking._id ? updatedBooking : booking
           )))}
           onContactMessageDeleted={(messageId) => setContactMessages((currentMessages) => currentMessages.filter((message) => message._id !== messageId))}
+          onReviewUpdated={(updatedReview) => setReviews((currentReviews) => currentReviews.map((review) => (
+            review._id === updatedReview._id ? updatedReview : review
+          )))}
           onReviewDeleted={(reviewId) => setReviews((currentReviews) => currentReviews.filter((review) => review._id !== reviewId))}
         />
       )}

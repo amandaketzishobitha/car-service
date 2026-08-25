@@ -4,7 +4,8 @@ const User = require("../models/User");
 
 async function getReviews(req, res, next) {
   try {
-    const reviews = await Review.find({})
+    const reviews = await Review.find({ isVisible: { $ne: false } })
+      .select("-customerEmail")
       .populate("bookingId", "carBrand carModel serviceType deliveryDate")
       .sort({ createdAt: -1 });
     return res.json({ reviews });
@@ -106,10 +107,36 @@ async function deleteReview(req, res, next) {
   }
 }
 
+async function updateReviewVisibility(req, res, next) {
+  try {
+    const { isVisible } = req.body;
+    if (typeof isVisible !== "boolean") {
+      return res.status(400).json({ message: "Visibility must be true or false" });
+    }
+
+    const review = await Review.findByIdAndUpdate(
+      req.params.id,
+      { isVisible },
+      { new: true, runValidators: true }
+    )
+      .populate("userId", "name email")
+      .populate("bookingId", "carBrand carModel serviceType deliveryDate");
+
+    if (!review) {
+      return res.status(404).json({ message: "Review not found" });
+    }
+
+    return res.json({ review });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   getReviews,
   createReview,
   updateOwnReview,
   getAdminReviews,
   deleteReview,
+  updateReviewVisibility,
 };

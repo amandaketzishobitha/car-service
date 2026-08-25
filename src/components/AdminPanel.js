@@ -81,8 +81,9 @@ function BookingRow({ booking, onBookingUpdated }) {
   );
 }
 
-function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onReviewDeleted, onBookingUpdated = () => {}, onContactMessageDeleted = () => {} }) {
+function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onReviewDeleted, onReviewUpdated = () => {}, onBookingUpdated = () => {}, onContactMessageDeleted = () => {} }) {
   const [contactDeleteError, setContactDeleteError] = useState("");
+  const [reviewModerationError, setReviewModerationError] = useState("");
   const [bookingSearch, setBookingSearch] = useState("");
   const [bookingStatusFilter, setBookingStatusFilter] = useState("All");
   const [paymentStatusFilter, setPaymentStatusFilter] = useState("All");
@@ -125,6 +126,19 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
       onContactMessageDeleted(messageId);
     } catch (requestError) {
       setContactDeleteError(requestError.message);
+    }
+  };
+
+  const updateReviewVisibility = async (review) => {
+    setReviewModerationError("");
+    try {
+      const { review: updatedReview } = await authenticatedRequest(`/admin/reviews/${review._id}/visibility`, {
+        method: "PATCH",
+        body: JSON.stringify({ isVisible: review.isVisible === false }),
+      });
+      onReviewUpdated(updatedReview);
+    } catch (requestError) {
+      setReviewModerationError(requestError.message);
     }
   };
 
@@ -252,6 +266,10 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
                 <p>{r.text}</p>
                 {r.bookingId && <small>Booking: {r.bookingId.carBrand} {r.bookingId.carModel} ({r.bookingId.deliveryDate})</small>}
                 <small>Submitted: {new Date(r.createdAt).toLocaleString()} | Updated: {new Date(r.updatedAt).toLocaleString()}</small>
+                <small>Status: {r.isVisible === false ? "Hidden" : "Visible"}</small>
+                <button type="button" className="btn-outline" onClick={() => updateReviewVisibility(r)}>
+                  {r.isVisible === false ? "Show" : "Hide"}
+                </button>
                 <button type="button" className="btn-outline" onClick={() => deleteReview(r._id)}>
                   Delete Review
                 </button>
@@ -259,6 +277,7 @@ function AdminPanel({ bookings = [], reviews = [], contactMessages = [], onRevie
             ))}
           </ul>
         )}
+        {reviewModerationError && <p role="alert">{reviewModerationError}</p>}
       </section>
     </div>
   );
