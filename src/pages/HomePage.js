@@ -117,7 +117,7 @@ function HomePage() {
       />
 
       {/* Show Bookings */}
-      <div style={{ padding: "20px" }}>
+      <div className="my-bookings" style={{ padding: "20px" }}>
         <h2>My Bookings</h2>
         {!user && !authLoading && <p>Please log in to view your bookings.</p>}
         {bookingsLoading && <p>Loading bookings...</p>}
@@ -130,7 +130,7 @@ function HomePage() {
         {user && !bookingsLoading && !bookingsError && bookings.length > 0 && (
           <ul>
             {bookings.map((booking) => (
-              <li key={booking._id} style={{ marginBottom: "10px" }}>
+              <li key={booking._id} className="booking-item" style={{ marginBottom: "10px" }}>
                 {booking.name} – {booking.carBrand} {booking.carModel} – Booking Date: {booking.deliveryDate} – Return Date: {booking.returnDate || "-"} – Payment Method: {booking.paymentMethod} – Full Payment: ₹{booking.fullPayment ?? booking.advance} – Amount Paid: ₹{booking.amountPaid ?? booking.advance} – Payment Status: {booking.paymentStatus || "Paid"} – Booking Status: <span className={`booking-status booking-status-${(booking.bookingStatus || "Pending").toLowerCase().replaceAll(" ", "-")}`}>{booking.bookingStatus || "Pending"}</span>
                 {["Pending", "Confirmed"].includes(booking.bookingStatus || "Pending") && cancellingBookingId !== booking._id && (
                   <button type="button" className="btn-outline" onClick={() => { setCancellingBookingId(booking._id); setCancellationError(""); setCancellationMessage(""); }}>

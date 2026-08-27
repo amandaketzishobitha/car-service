@@ -1317,3 +1317,324 @@ html, body {
     display: flex; /* show when hamburger clicked */
   }
 }
+
+/* Small-screen adjustments: desktop rules remain unchanged above. */
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .nav-links {
+    top: 64px;
+    width: min(260px, calc(100vw - 24px));
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+
+  .hero {
+    height: 78vh;
+    min-height: 480px;
+    padding: 24px 16px;
+  }
+
+  .hero-content h1,
+  .contact-content h1,
+  .services-content h1,
+  .reviews-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .hero-content p,
+  .contact-content .lead,
+  .services-content .lead {
+    font-size: 1rem;
+  }
+
+  .hero-content button,
+  .btn-primary,
+  .btn-secondary,
+  .btn-outline {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .about-hero,
+  .contact-hero,
+  .services-hero {
+    min-height: 300px;
+    height: auto;
+    padding: 56px 16px;
+  }
+
+  .about-hero-content h1 {
+    font-size: clamp(2rem, 9vw, 2.4rem);
+  }
+
+  .about-container,
+  .services-container,
+  .contact-form-section,
+  .reviews-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .about-container {
+    margin: 28px auto;
+    gap: 20px;
+  }
+
+  .services-container,
+  .contact-form-section,
+  .contact-info,
+  .contact-map {
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  .services-grid,
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card,
+  .offer-card,
+  .info-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .contact-info {
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .contact-map {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .modal-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 16px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    padding: 24px 18px;
+  }
+
+  .payment-selection-dialog {
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .payment-actions {
+    flex-wrap: wrap;
+  }
+
+  .payment-actions button {
+    flex: 1 1 120px;
+    min-width: 0;
+  }
+
+  .my-bookings {
+    padding: 16px !important;
+  }
+
+  .my-bookings ul {
+    padding-left: 20px;
+  }
+
+  .booking-item {
+    overflow-wrap: anywhere;
+  }
+
+  .booking-item .btn-outline {
+    margin-left: 0;
+  }
+
+  .review-card {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .rating-breakdown {
+    width: 100%;
+  }
+
+  .auth-form,
+  .admin-login form {
+    width: calc(100vw - 32px) !important;
+    min-width: 0;
+    margin: 48px auto !important;
+    padding: 22px 18px !important;
+  }
+
+  .admin-panel {
+    padding: 30px 12px;
+  }
+
+  .admin-section {
+    margin-bottom: 30px;
+  }
+
+  .admin-booking-tools,
+  .admin-statistics-grid {
+    align-items: stretch;
+  }
+
+  .admin-booking-tools input,
+  .admin-booking-tools select {
+    width: 100%;
+  }
+
+  .admin-statistics-grid p {
+    width: 100%;
+  }
+
+  .table-container {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .about-hero {
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .contact-hero {
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+  }
+
+  .services-page {
+    position: relative;
+    background: none;
+    clip-path: inset(0);
+  }
+
+  .services-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)),
+      url("https://4kwallpapers.com/images/walls/thumbs_2t/22867.jpg") center top / cover no-repeat;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .contact-page {
+    position: relative;
+    background: none;
+    clip-path: inset(0);
+  }
+
+  .contact-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80") center / cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .reviews-page {
+    position: relative;
+    background-image: none;
+    clip-path: inset(0);
+  }
+
+  .reviews-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)),
+      url("https://wallpapercave.com/wp/wp15949737.jpg") center top / cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .auth-page {
+    position: relative;
+    background: none;
+    min-height: 100vh;
+  }
+
+  .auth-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)),
+      url("https://static.vecteezy.com/system/resources/thumbnails/072/117/074/small_2x/black-sports-car-with-red-stripes-in-dramatic-lighting-showcasing-power-and-elegance-photo.jpg") center / cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .admin-page {
+    position: relative;
+    background: none;
+    min-height: 100vh;
+  }
+
+  .admin-page::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("https://plus.unsplash.com/premium_photo-1737182592549-0c83f93e2903?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bHV4dXJ5JTIwdmVoaWNsZXxlbnwwfHwwfHx8MA%3D%3D") center / cover no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .logo-img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo-text {
+    font-size: 1.05rem;
+  }
+
+  .hero {
+    min-height: 440px;
+  }
+
+  .modal {
+    padding: 20px 14px;
+  }
+
+  .payment-option {
+    padding: 8px 10px;
+  }
+}
